@@ -1,0 +1,33 @@
+$ gcc -S -O0 -masm=intel -o type2.s type2.c && gcc -S -O0 -masm=intel -o type4.s type4.c
+$ sed -n '/^get_fixed_number:/,/ret/p' type2.s
+get_fixed_number:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	push	rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	mov	rbp, rsp
+	.cfi_def_cfa_register 6
+	mov	eax, 42
+	pop	rbp
+	.cfi_def_cfa 7, 8
+	ret
+$ sed -n '/^add:/,/ret/p' type4.s
+add:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	push	rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	mov	rbp, rsp
+	.cfi_def_cfa_register 6
+	mov	DWORD PTR -4[rbp], edi
+	mov	DWORD PTR -8[rbp], esi
+	mov	edx, DWORD PTR -4[rbp]
+	mov	eax, DWORD PTR -8[rbp]
+	add	eax, edx
+	pop	rbp
+	.cfi_def_cfa 7, 8
+	ret

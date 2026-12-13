@@ -1,0 +1,8 @@
+$ gcc -Wall -Wextra -o type1 type1.c && ./type1
+No arguments and No return!
+$ gcc -Wall -Wextra -o type2 type2.c && ./type2
+Got: 42
+$ gcc -Wall -Wextra -o type3 type3.c && ./type3
+Sum is: 8
+$ gcc -Wall -Wextra -o type4 type4.c && ./type4
+Result: 8

@@ -1,6 +1,6 @@
 # Operating Systems Lab Work
 
-C programs and reports for five operating-systems labs, run in Ubuntu on WSL.
+C programs and reports for seven operating-systems labs, run in Ubuntu on WSL.
 
 ## Labs
 
@@ -9,6 +9,8 @@ C programs and reports for five operating-systems labs, run in Ubuntu on WSL.
 - [Lab 3: Data Types and Memory](lab-03/) · [report](lab-03/report.md) · [screenshots](lab-03/screenshots/)
 - [Lab 3.1: Text and Initialized Data](lab-03-1/) · [report](lab-03-1/report.md) · [screenshots](lab-03-1/screenshots/)
 - [Lab 3.2: BSS, Heap and Stack](lab-03-2/) · [report](lab-03-2/report.md) · [screenshots](lab-03-2/screenshots/)
+- [Lab 5: Classification of C Functions](lab-05/)
+- [Lab 6: Process Creation and Synchronization](lab-06/)
 
 ## Compile examples
 
@@ -42,4 +44,16 @@ cd lab-03-1/src && gcc -g demo2.c -o demo2
 
 ```sh
 cd lab-03-2/src && gcc -g demo.c -o demo
+```
+
+### Lab 5
+
+```sh
+cd lab-05/src && gcc -Wall -Wextra type1.c -o type1
+```
+
+### Lab 6
+
+```sh
+cd lab-06/src && gcc -Wall process_approach.c -o process_approach
 ```

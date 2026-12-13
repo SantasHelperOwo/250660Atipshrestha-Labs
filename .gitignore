@@ -24,3 +24,12 @@ Thumbs.db
 /lab-03/src/exercise1_sizes
 /lab-03/src/exercise2_segments
 /lab-03/src/exercise2_segments_nopie
+
+# Lab 5 compiled executables
+/lab-05/src/type1
+/lab-05/src/type2
+/lab-05/src/type3
+/lab-05/src/type4
+
+# Lab 6 compiled executable
+/lab-06/src/process_approach

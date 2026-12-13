@@ -9,8 +9,8 @@ C programs and reports for seven operating-systems labs, run in Ubuntu on WSL.
 - [Lab 3: Data Types and Memory](lab-03/) · [report](lab-03/report.md) · [screenshots](lab-03/screenshots/)
 - [Lab 3.1: Text and Initialized Data](lab-03-1/) · [report](lab-03-1/report.md) · [screenshots](lab-03-1/screenshots/)
 - [Lab 3.2: BSS, Heap and Stack](lab-03-2/) · [report](lab-03-2/report.md) · [screenshots](lab-03-2/screenshots/)
-- [Lab 5: Classification of C Functions](lab-05/)
-- [Lab 6: Process Creation and Synchronization](lab-06/)
+- [Lab 5: Classification of C Functions](lab-05/) · [report](lab-05/report.md) · [screenshots](lab-05/screenshots/)
+- [Lab 6: Process Creation and Synchronization](lab-06/) · [report](lab-06/report.md) · [screenshots](lab-06/screenshots/)
 
 ## Compile examples
 

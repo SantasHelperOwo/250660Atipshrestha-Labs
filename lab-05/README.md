@@ -1,3 +1,23 @@
 # Lab 05: C Function Types
 
-This lab covers four C function types, classified by whether a function accepts arguments and returns a value. From `lab-05/src` in WSL, I compiled them with `gcc -Wall -Wextra -o type1 type1.c`, `gcc -Wall -Wextra -o type2 type2.c`, `gcc -Wall -Wextra -o type3 type3.c`, and `gcc -Wall -Wextra -o type4 type4.c`.
+I used this folder to classify four C functions by whether they accept arguments and return a value.
+
+## Files
+
+- `brief/OS_5_lab.pdf` - original lab brief
+- `src/type1.c` - function with no arguments and no return value
+- `src/type2.c` - function with no arguments and a return value
+- `src/type3.c` - function with arguments and no return value
+- `src/type4.c` - function with arguments and a return value
+- `outputs/01-build.txt` - compiler check output
+
+## Compile and run
+
+From `lab-05/src` in Ubuntu on WSL, compile and run each program with:
+
+```sh
+gcc -Wall -Wextra -o type1 type1.c && ./type1
+gcc -Wall -Wextra -o type2 type2.c && ./type2
+gcc -Wall -Wextra -o type3 type3.c && ./type3
+gcc -Wall -Wextra -o type4 type4.c && ./type4
+```

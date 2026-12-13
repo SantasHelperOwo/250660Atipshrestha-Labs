@@ -1,0 +1,2 @@
+$ for i in $(seq 1 50); do ./process_approach | grep -o 'Child Process [0-9]' | tr '\n' ','; echo; done | sort | uniq -c
+     50 Child Process 1,Child Process 2,Child Process 3,

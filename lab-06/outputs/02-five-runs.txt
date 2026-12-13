@@ -1,0 +1,71 @@
+$ for i in 1 2 3 4 5; do ./process_approach; echo "--- run $i"; done
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.
+--- run 1
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.
+--- run 2
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.
+--- run 3
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.
+--- run 4
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.
+--- run 5

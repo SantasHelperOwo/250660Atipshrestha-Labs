@@ -1,0 +1,14 @@
+$ gcc -Wall -o process_approach process_approach.c && ./process_approach
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 1] Math: 10 + 5 = 15
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 2] Math: 50 + 25 = 75
+[Parent Process] Forking children to perform parallel calculations...
+
+[Child Process 3] Math: 100 + 200 = 300
+[Parent Process] Forking children to perform parallel calculations...
+
+
+[Parent Process] All children finished their work. Exiting.

@@ -1,0 +1,21 @@
+# Transcribed verbatim from the earlier WSL run session shown in screenshots/02-q1-five-runs.png
+--- Run 1 ---
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: -980860
+--- Run 2 ---
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: -703060
+--- Run 3 ---
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 262670
+--- Run 4 ---
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 621560
+--- Run 5 ---
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: -324940

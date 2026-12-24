@@ -1,0 +1,13 @@
+# Transcribed verbatim from the earlier WSL run session shown in screenshots/04-q2-plain-runs.png
+--- Run 1 ---
+Final log_buffer: AAAAABBBBBCCCCC
+Final log_index: 15
+Expected entries: 15
+--- Run 2 ---
+Final log_buffer: AAAAABBBBBCCCCC
+Final log_index: 15
+Expected entries: 15
+--- Run 3 ---
+Final log_buffer: AAAAACCCCCBBBBB
+Final log_index: 15
+Expected entries: 15

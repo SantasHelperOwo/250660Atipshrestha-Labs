@@ -1,6 +1,6 @@
 # Operating Systems Lab Work
 
-C programs and reports for seven operating-systems labs, run in Ubuntu on WSL.
+C programs and reports for seven operating-systems labs and one class task, run in Ubuntu on WSL.
 
 ## Labs
 
@@ -11,6 +11,7 @@ C programs and reports for seven operating-systems labs, run in Ubuntu on WSL.
 - [Lab 3.2: BSS, Heap and Stack](lab-03-2/) · [report](lab-03-2/report.md) · [screenshots](lab-03-2/screenshots/)
 - [Lab 5: Classification of C Functions](lab-05/) · [report](lab-05/report.md) · [screenshots](lab-05/screenshots/)
 - [Lab 6: Process Creation and Synchronization](lab-06/) · [report](lab-06/report.md) · [screenshots](lab-06/screenshots/)
+- [Class Task: Race Condition Verification](race-condition-verification/) · [screenshots](race-condition-verification/screenshots/)
 
 ## Compile examples
 
@@ -56,4 +57,10 @@ cd lab-05/src && gcc -Wall -Wextra type1.c -o type1
 
 ```sh
 cd lab-06/src && gcc -Wall process_approach.c -o process_approach
+```
+
+### Class Task: Race Condition Verification
+
+```sh
+cd race-condition-verification/src && gcc -O0 -Wall -Wextra -std=c11 -pthread q1_bank_race.c -o q1_bank_race
 ```

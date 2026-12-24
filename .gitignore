@@ -33,3 +33,8 @@ Thumbs.db
 
 # Lab 6 compiled executable
 /lab-06/src/process_approach
+
+# Class Task: Race Condition Verification compiled executables
+/race-condition-verification/src/q1_bank_race
+/race-condition-verification/src/q2_log_race
+/race-condition-verification/src/q2_log_race_delay

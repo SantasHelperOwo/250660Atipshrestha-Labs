@@ -1,6 +1,6 @@
 $ gcc -O0 -Wall -Wextra -std=c11 -pthread q1_bank_race.c -o q1_bank_race
 no warnings
 $ gcc -O0 -Wall -Wextra -std=c11 -pthread q2_log_race.c -o q2_log_race
-no warnings
+no warnings (0 errors, 0 warnings, exit 0; 1000-iteration version)
 $ gcc -O0 -Wall -Wextra -std=c11 -pthread q2_log_race_delay.c -o q2_log_race_delay
 no warnings

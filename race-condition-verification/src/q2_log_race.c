@@ -1,42 +1,32 @@
 #include <stdio.h>
 #include <pthread.h>
 
-#define WRITES_PER_THREAD 5
-#define NUM_THREADS 3
-
 char log_buffer[50] = {0};
 int log_index = 0;
 
 void *write_log(void *arg) {
-    char thread_tag = *(char *)arg;
-    for (int i = 0; i < WRITES_PER_THREAD; i++) {
+    char id = *(char *)arg;
+    for (int i = 0; i < 1000; i++) {
         int pos = log_index;
-        log_buffer[pos] = thread_tag;
+        log_buffer[pos] = id;
         log_index = log_index + 1;
     }
     return NULL;
 }
 
 int main(void) {
-    pthread_t threads[NUM_THREADS];
-    char tags[NUM_THREADS] = {'A', 'B', 'C'};
+    pthread_t t1, t2, t3;
+    char id1 = 'A', id2 = 'B', id3 = 'C';
 
-    for (int i = 0; i < NUM_THREADS; i++) {
-        if (pthread_create(&threads[i], NULL, write_log, &tags[i]) != 0) {
-            fprintf(stderr, "Error creating thread %c\n", tags[i]);
-            return 1;
-        }
-    }
+    pthread_create(&t1, NULL, write_log, &id1);
+    pthread_create(&t2, NULL, write_log, &id2);
+    pthread_create(&t3, NULL, write_log, &id3);
 
-    for (int i = 0; i < NUM_THREADS; i++) {
-        pthread_join(threads[i], NULL);
-    }
-
-    log_buffer[log_index] = '\0';
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+    pthread_join(t3, NULL);
 
     printf("Final log_buffer: %s\n", log_buffer);
     printf("Final log_index: %d\n", log_index);
-    printf("Expected entries: %d\n", NUM_THREADS * WRITES_PER_THREAD);
-
     return 0;
 }

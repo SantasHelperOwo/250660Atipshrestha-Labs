@@ -1,13 +1,17 @@
-# Transcribed verbatim from the earlier WSL run session shown in screenshots/04-q2-plain-runs.png
---- Run 1 ---
-Final log_buffer: AAAAABBBBBCCCCC
-Final log_index: 15
-Expected entries: 15
---- Run 2 ---
-Final log_buffer: AAAAABBBBBCCCCC
-Final log_index: 15
-Expected entries: 15
---- Run 3 ---
-Final log_buffer: AAAAACCCCCBBBBB
-Final log_index: 15
-Expected entries: 15
+# Updated 1000-iteration overloaded run of q2_log_race (3000 total writes attempted into char log_buffer[50])
+# Executed in WSL Ubuntu with: timeout 5 ./bin/q2_log_race
+# Raw non-UTF-8/control bytes (0xc5 0x0b) after the 52 'A' characters are shown as replacement chars (matching screenshots/04-q2-plain-runs.png).
+# Symbol layout from nm: log_buffer = 0x4040 (50 bytes), padding = 0x4072..0x4073 (2 bytes), log_index = 0x4074 (+52 bytes).
+# Tail bytes of log_buffer line in hex: 41 41 41 41 c5 0b (0x00000bc5 little-endian = 3013).
+
+--- Run 1 (exit code: 0, stdout: 95 bytes, stderr: 0 bytes) ---
+Final log_buffer: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Final log_index: 3013
+
+--- Run 2 (exit code: 0, stdout: 95 bytes, stderr: 0 bytes) ---
+Final log_buffer: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Final log_index: 3013
+
+--- Run 3 (exit code: 0, stdout: 95 bytes, stderr: 0 bytes) ---
+Final log_buffer: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Final log_index: 3013

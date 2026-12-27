@@ -1,0 +1,24 @@
+$ ./s2_db_pool_semaphore
+[+0s] Thread 1 acquired DB connection.
+[+0s] Thread 3 acquired DB connection.
+[+0s] Thread 2 acquired DB connection.
+[+2s] Thread 1 releasing DB connection.
+[+2s] Thread 3 releasing DB connection.
+[+2s] Thread 4 acquired DB connection.
+[+2s] Thread 5 acquired DB connection.
+[+2s] Thread 2 releasing DB connection.
+[+4s] Thread 5 releasing DB connection.
+[+4s] Thread 4 releasing DB connection.
+Total elapsed time: 4s
+$ ./s2_db_pool_semaphore
+[+0s] Thread 1 acquired DB connection.
+[+0s] Thread 3 acquired DB connection.
+[+0s] Thread 2 acquired DB connection.
+[+2s] Thread 1 releasing DB connection.
+[+2s] Thread 3 releasing DB connection.
+[+2s] Thread 2 releasing DB connection.
+[+2s] Thread 5 acquired DB connection.
+[+2s] Thread 4 acquired DB connection.
+[+4s] Thread 5 releasing DB connection.
+[+4s] Thread 4 releasing DB connection.
+Total elapsed time: 4s

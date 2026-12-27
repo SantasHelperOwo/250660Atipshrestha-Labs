@@ -1,0 +1,4 @@
+$ gcc -O0 -Wall -Wextra -std=c11 -pthread s1_bank_mutex.c -o s1_bank_mutex
+no warnings (0 errors, 0 warnings, exit 0)
+$ gcc -O0 -Wall -Wextra -std=c11 -pthread s2_db_pool_semaphore.c -o s2_db_pool_semaphore
+no warnings (0 errors, 0 warnings, exit 0)

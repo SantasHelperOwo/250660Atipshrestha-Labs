@@ -1,0 +1,20 @@
+$ ./s1_bank_mutex
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 1000
+$ ./s1_bank_mutex
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 1000
+$ ./s1_bank_mutex
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 1000
+$ ./s1_bank_mutex
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 1000
+$ ./s1_bank_mutex
+Initial balance: 1000
+Expected final balance: 1000
+Final bank_balance: 1000

@@ -38,3 +38,7 @@ Thumbs.db
 /race-condition-verification/src/q1_bank_race
 /race-condition-verification/src/q2_log_race
 /race-condition-verification/src/q2_log_race_delay
+
+# Lesson 5: Mutex and Semaphores compiled executables
+/mutex-and-semaphores/src/s1_bank_mutex
+/mutex-and-semaphores/src/s2_db_pool_semaphore

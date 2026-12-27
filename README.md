@@ -1,6 +1,6 @@
 # Operating Systems Lab Work
 
-C programs and reports for seven operating-systems labs and one class task, run in Ubuntu on WSL.
+C programs and reports for seven operating-systems labs and two class tasks, run in Ubuntu on WSL.
 
 ## Labs
 
@@ -12,6 +12,7 @@ C programs and reports for seven operating-systems labs and one class task, run 
 - [Lab 5: Classification of C Functions](lab-05/) · [report](lab-05/report.md) · [screenshots](lab-05/screenshots/)
 - [Lab 6: Process Creation and Synchronization](lab-06/) · [report](lab-06/report.md) · [screenshots](lab-06/screenshots/)
 - [Class Task: Race Condition Verification](race-condition-verification/) · [report](race-condition-verification/report.md) · [pdf](race-condition-verification/report.pdf) · [screenshots](race-condition-verification/screenshots/)
+- [Lesson 5: Mutex And Semaphores](mutex-and-semaphores/) · [screenshots](mutex-and-semaphores/screenshots/)
 
 ## Compile examples
 
@@ -63,4 +64,10 @@ cd lab-06/src && gcc -Wall process_approach.c -o process_approach
 
 ```sh
 cd race-condition-verification/src && gcc -O0 -Wall -Wextra -std=c11 -pthread q1_bank_race.c -o q1_bank_race
+```
+
+### Lesson 5: Mutex And Semaphores
+
+```sh
+cd mutex-and-semaphores/src && gcc -O0 -Wall -Wextra -std=c11 -pthread s1_bank_mutex.c -o s1_bank_mutex
 ```

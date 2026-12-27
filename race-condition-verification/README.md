@@ -1,13 +1,13 @@
 # Class Task: Race Condition Verification
 
-I used this folder to test two unsynchronized POSIX thread (`pthreads`) race-condition scenarios in Ubuntu on WSL: concurrent deposits and withdrawals on a shared bank balance, and three threads writing single-character tags into a shared log buffer.
+I used this folder to test two unsynchronized POSIX thread (`pthreads`) race-condition scenarios in Ubuntu on WSL: concurrent deposits and withdrawals on a shared bank balance, and three threads writing single-character tags into a shared 50-byte log buffer.
 
 ## Files
 
 - `brief/race_condition.pdf` - original class task sheet
 - `src/q1_bank_race.c` - Question 1 bank account race condition demo
-- `src/q2_log_race.c` - Question 2 shared log buffer demo
-- `src/q2_log_race_delay.c` - Question 2 variant with a 1 ms `nanosleep()` pause to expose overwrites
+- `src/q2_log_race.c` - Question 2 overloaded shared log buffer demo (1000 iterations per thread into `log_buffer[50]`)
+- `src/q2_log_race_delay.c` - Question 2 brief-aligned 5-iteration comparison variant with a 1 ms `nanosleep()` pause
 - `outputs/` - environment info, build log, and execution output logs
 - `screenshots/` - code captures, terminal run captures, and memory/timeline diagrams
 - `report.md` - full markdown report with observations, discussion answers, and diagrams

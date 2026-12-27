@@ -34,54 +34,56 @@ The compiler produced no warnings (see [01-build.txt](outputs/01-build.txt) and 
 
 ### Observation
 
-Since 100,000 deposits of 10 and 100,000 withdrawals of 10 should cancel each other out, the balance should finish at 1000 every time. In practice, none of the five runs hit 1000: they returned `-980860`, `-703060`, `262670`, `621560`, and `-324940`. Because both threads changed the same global `bank_balance` variable with no lock, each addition and subtraction was broken into separate read, modify, and write steps. Whenever the scheduler interrupted one thread between those steps, the other thread worked on an outdated value and one of the updates got overwritten, producing large positive or negative swings. All five outputs still end in `0` because every individual update added or subtracted `10`.
+Since 100,000 deposits of 10 and 100,000 withdrawals of 10 should cancel each other out, the balance should finish at 1000 every time. In practice, none of the five runs hit 1000. The final balances were `-980860`, `-703060`, `262670`, `621560`, and `-324940`. Because both threads changed the same global `bank_balance` variable with no lock, each addition and subtraction was broken into separate read, modify, and write steps. Whenever the scheduler interrupted one thread between those steps, the other thread worked on an outdated value and one of the updates got overwritten, producing large positive or negative swings. All five outputs still end in `0` because every individual update added or subtracted `10`.
 
 ## Question 2: The Shared Log Buffer Corruption
 
 ### Source code
 
-The program in [`src/q2_log_race.c`](src/q2_log_race.c) declares a zero-initialized global array `char log_buffer[50]` and counter `int log_index = 0`. Three threads tagged `'A'`, `'B'`, and `'C'` each loop 5 times, reading `log_index` into local variable `pos`, writing their tag to `log_buffer[pos]`, and incrementing `log_index` by 1.
+The printed brief mentions 5 iterations per thread, which often finishes cleanly on fast CPUs. To reliably trigger visible corruption during class testing, [`src/q2_log_race.c`](src/q2_log_race.c) runs 1000 iterations in each of the three threads tagged `'A'`, `'B'`, and `'C'` (3000 total writes attempted) into the 50-byte zero-initialized global array `char log_buffer[50]` with no lock. It intentionally omits a manual null terminator write at `log_buffer[log_index]` because `log_index` grows past 49.
 
-![Source code for q2_log_race.c](screenshots/03-q2-plain-code.png)
+![Source code for q2_log_race.c (1000 iterations per thread)](screenshots/03-q2-plain-code.png)
 
 ### Commands and observed results
 
-From `race-condition-verification/src`, I compiled `q2_log_race.c` with no warnings and ran it three times:
+From `race-condition-verification/src`, I compiled `q2_log_race.c` with 0 errors and 0 warnings and ran it three times with `timeout 5`:
 
 ```sh
 gcc -O0 -Wall -Wextra -std=c11 -pthread q2_log_race.c -o q2_log_race && ./q2_log_race
 ```
 
-The outputs are saved in [03-q2-plain-runs.txt](outputs/03-q2-plain-runs.txt).
+The outputs and raw byte notes are saved in [03-q2-plain-runs.txt](outputs/03-q2-plain-runs.txt).
 
-![Three runs of q2_log_race](screenshots/04-q2-plain-runs.png)
+![Three runs of overloaded q2_log_race](screenshots/04-q2-plain-runs.png)
 
-### Delay variant (`q2_log_race_delay.c`)
+### Delay variant comparison (`q2_log_race_delay.c`, 5 iterations per thread)
 
-In the three initial runs of `q2_log_race`, each thread finished its 5 iterations so quickly that the CPU rarely overlapped two threads inside the loop. Every run printed 15 characters and `log_index: 15`, though Run 3 changed the thread order to `AAAAACCCCCBBBBB`. To expose the overwrite bug reliably, [`src/q2_log_race_delay.c`](src/q2_log_race_delay.c) adds a single 1 ms `nanosleep()` pause right between reading `pos = log_index;` and writing to `log_buffer[pos]`. That short pause widens the gap where two or three threads read the same `log_index` within the same millisecond before any of them updates the buffer or counter.
+For comparison with the printed 5-iteration brief, [`src/q2_log_race_delay.c`](src/q2_log_race_delay.c) keeps 5 iterations per thread (15 expected entries) and adds a single 1 ms `nanosleep()` pause right between reading `pos = log_index;` and writing to `log_buffer[pos]`. That short pause forces multiple threads to read the same `log_index` inside the same millisecond without overflowing the 50-byte buffer.
 
-![Source code for q2_log_race_delay.c](screenshots/05-q2-delay-code.png)
+![Source code for q2_log_race_delay.c (5-iteration brief comparison)](screenshots/05-q2-delay-code.png)
 
 ```sh
 gcc -O0 -Wall -Wextra -std=c11 -pthread q2_log_race_delay.c -o q2_log_race_delay && ./q2_log_race_delay
 ```
 
-The outputs from three runs of the delay variant are saved in [04-q2-delay-runs.txt](outputs/04-q2-delay-runs.txt).
+The outputs from three runs of the 5-iteration delay variant are saved in [04-q2-delay-runs.txt](outputs/04-q2-delay-runs.txt).
 
-![Three runs of q2_log_race_delay](screenshots/06-q2-delay-runs.png)
+![Three runs of q2_log_race_delay (5-iteration comparison)](screenshots/06-q2-delay-runs.png)
 
-| Program / Run # | Log Buffer Output | Final `log_index` | Expected | Missing / Overwritten |
+| Program / Run # | Log Buffer Output | Final `log_index` | Attempted / Expected | Notes |
 | --- | --- | --- | --- | --- |
-| `q2_log_race` Run 1 | `AAAAABBBBBCCCCC` | 15 | 15 | 0 |
-| `q2_log_race` Run 2 | `AAAAABBBBBCCCCC` | 15 | 15 | 0 |
-| `q2_log_race` Run 3 | `AAAAACCCCCBBBBB` | 15 | 15 | 0 |
-| `q2_log_race_delay` Run 1 | `CABCABCABCABC` | 15 | 15 | 2 |
-| `q2_log_race_delay` Run 2 | `CABCACBACBBAC` | 15 | 15 | 2 |
-| `q2_log_race_delay` Run 3 | `CABCBACBACBAC` | 15 | 15 | 2 |
+| `q2_log_race` Run 1 | `52x 'A' + 0xc5 0x0b` | 3013 | 3000 | Overflowed; no `'B'`/`'C'` in first 50 B |
+| `q2_log_race` Run 2 | `52x 'A' + 0xc5 0x0b` | 3013 | 3000 | Overflowed; no `'B'`/`'C'` in first 50 B |
+| `q2_log_race` Run 3 | `52x 'A' + 0xc5 0x0b` | 3013 | 3000 | Overflowed; no `'B'`/`'C'` in first 50 B |
+| `q2_log_race_delay` Run 1 | `CABCABCABCABC` | 15 | 15 (brief) | 13 chars; 2 lost at slot 0 |
+| `q2_log_race_delay` Run 2 | `CABCACBACBBAC` | 15 | 15 (brief) | 13 chars; 2 lost at slot 0 |
+| `q2_log_race_delay` Run 3 | `CABCBACBACBAC` | 15 | 15 (brief) | 13 chars; 2 lost at slot 0 |
 
 ### Observation
 
-In `q2_log_race`, all three runs recorded 15 characters with no overwritten slots, and the only visible effect of scheduling was Thread C running before Thread B in Run 3 (`AAAAACCCCCBBBBB`). Once the 1 ms pause was added in `q2_log_race_delay`, every run lost 2 entries: all three buffers printed only 13 characters (`CABCABCABCABC`, `CABCACBACBBAC`, and `CABCBACBACBAC`). Counting the tags shows 5 `'C'` characters, 4 `'A'` characters, and 4 `'B'` characters in each run. At the start, all three threads read `pos = 0` before sleeping, so when they woke up they all wrote into `log_buffer[0]` and `'C'` overwrote both `'A'` and `'B'`. Because each thread still executed `log_index = log_index + 1;` slightly apart after waking, `log_index` reached 15 even though slots 13 and 14 stayed empty null bytes (and in other runs where two increments collide, `log_index` itself can end below 15).
+The overloaded 1000-iteration runs of `q2_log_race` show two problems happening together: a thread race condition and a buffer overflow. First, because of the race condition in thread scheduling, Thread A started writing before Threads B and C and filled all 50 slots of `log_buffer` with `'A'` characters; in general, unsynchronized updates to `log_index` also let threads read stale values, overwrite each other, or lose increments. Second, attempting 3000 writes into a 50-byte array overflowed past index 49 into adjacent `.bss` memory. Checking the compiled binary's symbol addresses shows `log_buffer` at `0x4040` (50 bytes), two padding bytes at indices 50 and 51, and `log_index` at `0x4074` (offset +52). When the loop wrote `'A'` (ASCII `0x41`, decimal 65) into `log_buffer[52]`, it overwrote the low byte of `log_index` from 52 to 65 (+13), pushing the final count from 3000 up to 3013 (`0x00000bc5`). With no null terminator inside the first 50 bytes, `printf("%s")` printed 52 `'A'` characters followed by the raw bytes `0xc5 0x0b` (rendered as replacement characters in the terminal) before stopping at the zero high byte. All three runs exited with code 0, though writing out of bounds like this can also corrupt other variables or cause a segmentation fault.
+
+In the brief-aligned 5-iteration `q2_log_race_delay` comparison, every run avoided overflow and still lost 2 entries: each printed buffer held 13 characters (five `'C'`, four `'A'`, and four `'B'`) because all three threads read `pos = 0` before sleeping and `'C'` overwrote both `'A'` and `'B'` in `log_buffer[0]`, while `log_index` still reached 15.
 
 ## Discussion questions
 
@@ -109,4 +111,4 @@ This also clears up what Lecture 13 means when it notes that threads share the s
 
 ## Conclusion
 
-Both experiments showed how unsynchronized access to shared global variables produces unpredictable results. In Question 1, concurrent deposits and withdrawals on `bank_balance` never landed on the expected `1000` across five runs, swinging from `-980860` to `621560` because read, modify, and write steps overlapped. In Question 2, the unpaused `q2_log_race` program shifted thread order on Run 3, and the 1 ms pause in `q2_log_race_delay` caused 2 overwritten entries in every run, leaving 13 characters in `log_buffer` while `log_index` still climbed to `15`. Unlike `fork()`, which isolates parent and child memory, threads share the data section and time-share CPU registers whose saved states can hold stale values across context switches. Protecting these critical sections with synchronization tools such as POSIX mutex locks (`pthread_mutex_lock` and `pthread_mutex_unlock`) prevents overlapping updates and keeps shared data consistent.
+Both experiments showed how unsynchronized access to shared global variables produces unpredictable results. In Question 1, concurrent deposits and withdrawals on `bank_balance` never landed on the expected `1000` across five runs, swinging from `-980860` to `621560` because read, modify, and write steps overlapped. In Question 2, overloading `q2_log_race` with 1000 iterations per thread against a 50-byte buffer triggered both a scheduling race and a buffer overflow: every run filled the first 52 bytes with `'A'`, corrupted `log_index` in adjacent memory so it ended at `3013` instead of `3000`, and printed trailing raw bytes (`0xc5 0x0b`), while the brief-aligned 5-iteration `q2_log_race_delay` comparison lost 2 entries per run without overflowing. Unlike `fork()`, which isolates parent and child memory, threads share the data section and time-share CPU registers whose saved states can hold stale values across context switches. Protecting critical sections with synchronization tools such as POSIX mutex locks (`pthread_mutex_lock` and `pthread_mutex_unlock`) and adding bounds checks keeps shared data consistent and safe.

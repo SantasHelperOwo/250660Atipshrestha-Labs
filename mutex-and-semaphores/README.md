@@ -9,6 +9,8 @@ I used this folder to test Part 2 of the thread synchronization lab extension in
 - `src/s2_db_pool_semaphore.c` - Scenario 2 database connection pool with a counting semaphore (limit 3)
 - `outputs/` - environment info, build log, and execution output logs
 - `screenshots/` - code captures, terminal run captures, and whiteboard diagrams
+- `report.md` - full markdown report with observations, discussion answers, and diagrams
+- `report.pdf` - exported PDF lab report
 
 ## Compile and run
 
@@ -18,3 +20,5 @@ From `mutex-and-semaphores/src` in Ubuntu on WSL, compile and run each program w
 gcc -O0 -Wall -Wextra -std=c11 -pthread s1_bank_mutex.c -o s1_bank_mutex && ./s1_bank_mutex
 gcc -O0 -Wall -Wextra -std=c11 -pthread s2_db_pool_semaphore.c -o s2_db_pool_semaphore && ./s2_db_pool_semaphore
 ```
+
+The full write-up, observed tables, and discussion answers are in [report.md](report.md) and [report.pdf](report.pdf).

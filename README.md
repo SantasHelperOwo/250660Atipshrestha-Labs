@@ -12,7 +12,7 @@ C programs and reports for seven operating-systems labs and two class tasks, run
 - [Lab 5: Classification of C Functions](lab-05/) · [report](lab-05/report.md) · [screenshots](lab-05/screenshots/)
 - [Lab 6: Process Creation and Synchronization](lab-06/) · [report](lab-06/report.md) · [screenshots](lab-06/screenshots/)
 - [Class Task: Race Condition Verification](race-condition-verification/) · [report](race-condition-verification/report.md) · [pdf](race-condition-verification/report.pdf) · [screenshots](race-condition-verification/screenshots/)
-- [Lesson 5: Mutex And Semaphores](mutex-and-semaphores/) · [screenshots](mutex-and-semaphores/screenshots/)
+- [Lesson 5: Mutex And Semaphores](mutex-and-semaphores/) · [report](mutex-and-semaphores/report.md) · [pdf](mutex-and-semaphores/report.pdf) · [screenshots](mutex-and-semaphores/screenshots/)
 
 ## Compile examples
 
